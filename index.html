@@ -1,0 +1,625 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Avaliação de Candidato | Viktor (Caixa) | Live Consultoria</title>
+    
+    <!-- Importação das Fontes (Poppins e Merriweather) -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Merriweather:ital,wght@0,400;1,700&family=Poppins:wght@300;400;600;700&display=swap" rel="stylesheet">
+
+    <style>
+        /* --- 1. Núcleo da Identidade Visual (Tokens) --- */
+        :root {
+            /* Paleta Principal */
+            --primary-bg: #06192a;     /* Azul Petróleo - Fundo principal */
+            --card-bg: #0A243D;        /* Azul Escuro - Fundo de cards */
+            --accent-color: #00e800;   /* Verde Vibrante - Destaques, links, títulos */
+            
+            /* Textos */
+            --text-primary: #ffffff;   /* Branco - Textos principais */
+            --text-muted: #cccccc;     /* Cinza Claro */
+            --text-subtle: #a0a0a0;     /* Cinza - Textos secundários e parágrafos */
+            
+            /* Bordas e Efeitos */
+            --border-color: rgba(255, 255, 255, 0.1);
+            --accent-glow: 0 0 8px rgba(0, 232, 0, 0.7); /* Sombra para o verde vibrante */
+            
+            /* Tipografia */
+            --font-primary: 'Poppins', sans-serif;
+            --font-secondary: 'Merriweather', serif;
+            
+            /* Espaçamento */
+            --space-sm: 1rem;  /* 16px */
+            --space-md: 2rem;  /* 32px */
+            --space-lg: 4rem;  /* 64px */
+        }
+
+        /* --- 2. Estilos Globais e Textura de Fundo --- */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: var(--font-primary);
+            background-color: var(--primary-bg);
+            color: var(--text-primary);
+            /* Textura de Fundo Obrigatória */
+            background-image: url('https://www.transparenttextures.com/patterns/cubes.png');
+            background-attachment: fixed;
+            line-height: 1.6;
+        }
+
+        main {
+            padding-top: 100px; /* Ajuste para o header fixo */
+            padding-bottom: var(--space-lg);
+        }
+
+        .container {
+            width: 90%;
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: var(--space-md) 0;
+        }
+
+        h1, h2, h3, h4 {
+            color: var(--text-primary);
+            font-weight: 600;
+        }
+
+        h1 {
+            font-size: clamp(2.5rem, 5vw, 3rem);
+            color: var(--accent-color);
+            text-shadow: var(--accent-glow);
+            margin-bottom: var(--space-sm);
+        }
+        
+        h2 {
+            font-size: clamp(2rem, 4vw, 2.5rem);
+            color: var(--accent-color);
+            margin-bottom: var(--space-md);
+            border-bottom: 2px solid var(--border-color);
+            padding-bottom: 0.5rem;
+        }
+ 
+        h3 {
+            font-size: 1.5rem;
+            color: var(--text-primary);
+            margin-bottom: 1.5rem;
+        }
+        
+        h4 {
+            font-size: 1.2rem;
+            color: var(--accent-color);
+            margin-bottom: 0.5rem;
+        }
+
+        p {
+            color: var(--text-subtle);
+            margin-bottom: var(--space-sm);
+        }
+
+        a {
+            color: var(--accent-color);
+            text-decoration: none;
+            transition: color 0.3s ease;
+        }
+ 
+        a:hover {
+            color: var(--text-muted);
+        }
+
+        /* --- 3. Estrutura (Header e Footer) --- */
+        header {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            padding: 1.5rem 5%;
+            background-color: rgba(6, 25, 42, 0.8); /* Fundo semitransparente */
+            backdrop-filter: blur(10px);
+            -webkit-backdrop-filter: blur(10px);
+            border-bottom: 1px solid var(--border-color);
+            z-index: 1000;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .header-logo img {
+            height: 40px;
+        }
+        
+        .header-title {
+            font-size: 1.2rem;
+            font-weight: 600;
+            color: var(--text-primary);
+        }
+ 
+        footer {
+            background-color: #000;
+            padding: var(--space-lg) 5%;
+            text-align: center;
+            border-top: 1px solid var(--border-color);
+        }
+ 
+        footer img {
+            height: 60px;
+            margin-bottom: var(--space-sm);
+        }
+ 
+        footer p {
+            color: var(--text-subtle);
+            font-size: 0.9rem;
+        }
+ 
+        /* --- 4. Componentes --- */
+        
+        /* Card Padrão */
+        .card {
+            background-color: var(--card-bg);
+            border: 1px solid var(--border-color);
+            border-radius: 12px;
+            padding: var(--space-md);
+            margin-bottom: var(--space-md);
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+        }
+
+        .card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.3);
+        }
+ 
+        /* Foco Visível para Acessibilidade */
+        .card:focus-visible {
+            outline: 3px solid var(--accent-color);
+            outline-offset: 4px;
+        }
+
+        /* Card de Diagnóstico (com fonte serifada) */
+        .card-intro {
+            font-family: var(--font-secondary);
+            font-size: 1.15rem;
+            line-height: 1.7;
+            color: var(--text-muted);
+            border-left: 4px solid var(--accent-color);
+            padding-left: 1.5rem;
+        }
+        
+        .card-intro p {
+            color: var(--text-muted);
+        }
+        
+        /* Card de Recomendação (Destaque) */
+        .card-recommendation {
+            background: linear-gradient(145deg, var(--card-bg), #0e2f50);
+            border: 1px solid var(--accent-color);
+            box-shadow: 0 0 20px rgba(0, 232, 0, 0.2);
+        }
+        
+        .card-recommendation h3 {
+            color: var(--accent-color);
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+        
+        .card-recommendation strong {
+            font-size: 1.5rem;
+            color: var(--accent-color);
+        }
+ 
+        /* Tabela Estilizada */
+        .styled-table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-top: 1.5rem;
+            overflow: hidden;
+            border-radius: 8px;
+            border: 1px solid var(--border-color);
+        }
+ 
+        .styled-table th,
+        .styled-table td {
+            padding: 1.25rem;
+            text-align: left;
+            border-bottom: 1px solid var(--border-color);
+        }
+        
+        .styled-table td:first-child {
+            width: 30%;
+        }
+ 
+        .styled-table thead tr {
+            background-color: rgba(0, 232, 0, 0.1);
+        }
+ 
+        .styled-table th {
+            color: var(--accent-color);
+            font-weight: 600;
+            text-transform: uppercase;
+            font-size: 0.85rem;
+            letter-spacing: 0.05em;
+        }
+ 
+        .styled-table tbody tr {
+            transition: background-color 0.3s ease;
+        }
+ 
+        .styled-table tbody tr:hover {
+            background-color: rgba(255, 255, 255, 0.05);
+        }
+ 
+        .styled-table tbody td {
+            color: var(--text-subtle);
+        }
+        
+        .styled-table tbody td strong {
+            color: var(--text-primary);
+        }
+        
+        .styled-table tbody tr:last-child td {
+            border-bottom: none;
+        }
+        
+        /* Lista de Hard Skills */
+        .hard-skills-list .skill-item {
+            border-bottom: 1px solid var(--border-color);
+            padding: 1.5rem 0;
+        }
+        
+        .hard-skills-list .skill-item:last-child {
+            border-bottom: none;
+            padding-bottom: 0;
+        }
+        
+        .hard-skills-list .skill-item:first-child {
+            padding-top: 0;
+        }
+
+        /* Botão de Currículo */
+        .btn-curriculo {
+            display: inline-block;
+            background-color: var(--accent-color);
+            color: var(--primary-bg);
+            padding: 0.75rem 1.5rem;
+            border-radius: 8px;
+            font-weight: 600;
+            text-decoration: none;
+            margin-bottom: var(--space-md);
+            transition: all 0.3s ease;
+        }
+ 
+        .btn-curriculo:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 4px 15px rgba(0, 232, 0, 0.3);
+        }
+
+        /* --- 5. Animação --- */
+        .fade-in {
+            opacity: 0;
+            transform: translateY(20px);
+            transition: opacity 0.6s ease-out, transform 0.6s ease-out;
+        }
+ 
+        .fade-in.is-visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+        
+        /* --- 6. Responsividade --- */
+        @media (max-width: 768px) {
+            header {
+                padding: 1rem 5%;
+            }
+            .header-title {
+                display: none;
+            }
+            .container {
+                width: 95%;
+            }
+            .card {
+                padding: 1.5rem;
+            }
+            
+            /* Forçar tabelas a não quebrar */
+            .table-wrapper {
+                overflow-x: auto;
+                -webkit-overflow-scrolling: touch;
+            }
+            .styled-table {
+                min-width: 600px;
+            }
+        }
+
+    </style>
+</head>
+<body>
+
+    <!-- Cabeçalho Fixo -->
+    <header>
+        <div class="header-logo">
+            <img src="https://raw.githubusercontent.com/Clebito2/layout/main/Logo%20live%20oficial-36.png" alt="Logo Live Consultoria">
+        </div>
+        <div class="header-title">
+            Avaliação de Candidato: Caixa
+        </div>
+        <nav aria-label="Navegação principal">
+            <!-- Links de navegação podem ser adicionados aqui -->
+        </nav>
+    </header>
+
+    <!-- Conteúdo Principal -->
+    <main>
+        <div class="container">
+ 
+            <!-- Seção de Título -->
+            <section class="hero fade-in">
+                <h1>Análise de Perfil: Viktor</h1>
+                <p style="font-size: 1.5rem; color: var(--text-muted); margin-top: -1rem; margin-bottom: 1.5rem;">Candidato à Posição de Caixa</p>
+                <a href="https://drive.google.com/file/d/1XdGvJQnpEnm4kmCVoKQiFLaXJzQQD2rW/view?usp=sharing" target="_blank" rel="noopener noreferrer" class="btn-curriculo">
+                    Visualizar Currículo
+                </a>
+            </section>
+ 
+            <!-- Card de Introdução -->
+            <section class="card card-intro fade-in">
+                <p><strong>Prezado(a) Colega de Análise,</strong></p>
+                <p>Que excelente iniciativa a sua! Para um processo de recrutamento ser verdadeiramente estratégico, não basta apenas verificar o currículo; precisamos mergulhar na essência do candidato, analisando suas competências comportamentais (Soft Skills) e seu alinhamento cultural. Afinal, as competências se referem ao comportamento e à atitude do trabalhador em relação às tarefas e à equipe.</p>
+                <p>Conforme a linguagem pedagógica que prezamos, apresento a seguir uma análise detalhada do perfil do candidato Viktor para a função de Caixa, com base nas informações coletadas na entrevista e nos critérios de avaliação estabelecidos pelos manuais.</p>
+            </section>
+
+            <!-- Card de Competências Técnicas -->
+            <section class="card fade-in">
+                <h3>1. Mapeamento de Competências Técnicas (Hard Skills)</h3>
+                <p>Viktor demonstra possuir uma base técnica sólida e diversificada, o que é um ponto de partida muito positivo para a função de Caixa.</p>
+                
+                <div class="hard-skills-list">
+                    <div class="skill-item">
+                        <h4>Caixa e Financeiro (Carrefour)</h4>
+                        <p><strong>Detalhe Relevante:</strong> Realizava abertura e fechamento de caixa sozinho. Fazia passagem de mercadoria, mas, crucialmente, também atuava como uma espécie de lotérica, pagando boletos e lidando com altos valores em dinheiro (especialmente no começo do mês).</p>
+                        <p><strong>Alinhamento:</strong> Alta aderência. Essa experiência em Controle de Caixa, Lançamentos e Conciliação (mesmo que básica, como no fechamento de boletos) é um pilar fundamental para a Casa Goianita. O processo de fechamento de caixa no Carrefour envolvia contar o dinheiro, o supervisor conferir, assinar e entregar à tesouraria, indicando familiaridade com procedimentos rigorosos.</p>
+                    </div>
+                    <div class="skill-item">
+                        <h4>Experiência Financeira (CESAN)</h4>
+                        <p><strong>Detalhe Relevante:</strong> Primeiro emprego formal como Auxiliar Financeiro em 2014.</p>
+                        <p><strong>Alinhamento:</strong> Boa aderência. O financeiro lida com planejamento orçamentário, gestão de fluxo de caixa e pagamento de contas. Mesmo que antigo, é um conhecimento de base.</p>
+                    </div>
+                    <div class="skill-item">
+                        <h4>Educação</h4>
+                        <p><strong>Detalhe Relevante:</strong> Cursa Contábeis na UNIP.</p>
+                        <p><strong>Alinhamento:</strong> Excelente. O conhecimento em Contábeis sugere uma aptidão natural para a lógica de números, organização e processos financeiros, que é a espinha dorsal de qualquer negócio.</p>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Card de Competências Comportamentais -->
+            <section class="card fade-in">
+                <h3>2. Avaliação das Competências Comportamentais (Soft Skills)</h3>
+                <p>A entrevista utilizou perguntas situacionais, que são essenciais para avaliar o comportamento e a atitude do candidato em relação às tarefas (Técnica STAR, implícita ou explícita).</p>
+
+                <div class="table-wrapper">
+                    <table class="styled-table">
+                        <thead>
+                            <tr>
+                                <th colspan="3">A. Atenção aos Detalhes e Prudência (Foco no Fazer Certo)</th>
+                            </tr>
+                            <tr>
+                                <th>Ponto de Análise</th>
+                                <th>Resposta do Candidato (Evidência)</th>
+                                <th>Avaliação e Alinhamento</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td><strong>Quebra de Caixa/Erros</strong></td>
+                                <td>Quase não teve quebra de caixa; o máximo foi R$ 4,00 (provavelmente troco a mais). Mencionou erros de digitação de código, que resolvia imediatamente chamando o supervisor para cancelar.</td>
+                                <td><strong>Fortaleza.</strong> Demonstra forte senso de Prudência (consciencioso e obediente às regras). A capacidade de identificar o erro na hora ("eu via na hora, né? Porque aparece, né?") e seguir o protocolo (chamar supervisor) mostra integridade e aderência a procedimentos.</td>
+                            </tr>
+                            <tr>
+                                <td><strong>Rigor Operacional</strong></td>
+                                <td>Descreveu que no Carrefour era necessário fechar o caixa e contar o dinheiro "certinho" para lidar com pagamentos grandes e descontos (boletos/cartão Carrefour), minimizando o risco de erro.</td>
+                                <td><strong>Fortaleza.</strong> Esta mentalidade é crucial, especialmente em um ambiente como a Casa Goianita, onde processos manuais criam alto risco operacional e a auditoria é complexa.</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+
+                <div class="table-wrapper" style="margin-top: var(--space-md);">
+                    <table class="styled-table">
+                        <thead>
+                            <tr>
+                                <th colspan="3">B. Tolerância à Pressão e Resiliência</th>
+                            </tr>
+                            <tr>
+                                <th>Ponto de Análise</th>
+                                <th>Resposta do Candidato (Evidência)</th>
+                                <th>Avaliação e Alinhamento</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td><strong>Lidar com Pressão</strong></td>
+                                <td>Menciona que no Call Center (Oi) a pressão era "diária", tanto da supervisão quanto da gerência, focada em "número, né?". Afirma: "Para quem já passou por call center, eu acho que trabalha em qualquer lugar".</td>
+                                <td><strong>Fortaleza.</strong> Viktor demonstra alta Resiliência. Sua experiência em Call Center, um ambiente de alta cobrança (Colérico / Tubarão em resultados), o preparou para lidar com metas e estresse.</td>
+                            </tr>
+                            <tr>
+                                <td><strong>Gestão de Clientes Irritados</strong></td>
+                                <td>Sempre lidava com clientes irritados/xingando na Oi. Sua técnica: esperar o cliente falar, passar as orientações e dar andamento, explicando que a lentidão é do sistema, não má vontade.</td>
+                                <td><strong>Fortaleza.</strong> Demonstra Inteligência Emocional. O foco na resolução e na defesa do processo, mantendo a calma, é um indicador de Ajustamento e Sensibilidade Interpessoal adequado para lidar com o público.</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+                
+                <div class="table-wrapper" style="margin-top: var(--space-md);">
+                    <table class="styled-table">
+                        <thead>
+                            <tr>
+                                <th colspan="3">C. Adaptabilidade e Aprendizagem (Abertura à Mudança)</th>
+                            </tr>
+                            <tr>
+                                <th>Ponto de Análise</th>
+                                <th>Resposta do Candidato (Evidência)</th>
+                                <th>Avaliação e Alinhamento</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td><strong>Aprendizado Rápido</strong></td>
+                                <td>Contou sobre a necessidade de aprender rapidamente novos sistemas na Camargo e na Oi. Afirma ser "bem focado" e gostar de aprender sobre tudo.</td>
+                                <td><strong>Fortaleza.</strong> Esta é uma resposta direta à pergunta de competência sobre aprender algo novo rapidamente. É um forte indicador de Adaptabilidade e Abordagem à Aprendizagem.</td>
+                            </tr>
+                            <tr>
+                                <td><strong>Capacidade de Treinar Outros</strong></td>
+                                <td>Na Oi, aprendeu os procedimentos mais difíceis ("empacotamento") e os supervisores o colocavam para treinar os novatos, pois ele fazia coisas que colegas de longa data não faziam.</td>
+                                <td><strong>Fortaleza Excepcional.</strong> Isso sugere que Viktor não apenas absorve o conhecimento rapidamente, mas também o domina a ponto de se tornar um multiplicador, o que é essencial em uma empresa que passará por intenso treinamento de novos processos.</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+                
+                <div class="table-wrapper" style="margin-top: var(--space-md);">
+                    <table class="styled-table">
+                        <thead>
+                            <tr>
+                                <th colspan="3">D. Proatividade e Organização</th>
+                            </tr>
+                            <tr>
+                                <th>Ponto de Análise</th>
+                                <th>Resposta do Candidato (Evidência)</th>
+                                <th>Avaliação e Alinhamento</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td><strong>Dia de Baixo Movimento</strong></td>
+                                <td>No emprego anterior (loja), era chamado para fazer devolução de mercadoria ou ajudar na loja. Ele considera isso "normal", pois toda empresa "puxa para outras áreas também".</td>
+                                <td><strong>Fortaleza e Flexibilidade.</strong> O perfil do Caixa na Casa Goianita precisará ser flexível para assumir o suporte de embalagem e trocas nos horários de pico, liberando os vendedores. Sua aceitação em ser "multitarefa" é um Fit operacional importante.</td>
+                            </tr>
+                            <tr>
+                                <td><strong>Dia de Alto Movimento</strong></td>
+                                <td>Organizaria o trabalho atendendo "cada cliente por vez", conferindo detalhes (tamanho, modelo) conforme o pedido do vendedor para garantir a eficiência na entrega.</td>
+                                <td><strong>Satisfatório.</strong> Demonstra planejamento e foco no controle para evitar erros. Isso atende ao requisito de organização e gestão do tempo sob pressão.</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+
+            </section>
+
+            <!-- Card de Fit Cultural -->
+            <section class="card fade-in">
+                <h3>3. Avaliação do Alinhamento Cultural (Fit Cultural)</h3>
+                <p>A Casa Goianita está em um momento de transformação estrutural e sucessão geracional. O alinhamento cultural (Fit Cultural) é crucial para o sucesso e retenção do novo colaborador.</p>
+
+                <div class="table-wrapper">
+                    <table class="styled-table">
+                        <thead>
+                            <tr>
+                                <th>Aspecto da Transformação</th>
+                                <th>Resposta do Candidato (Visão)</th>
+                                <th>Alinhamento e Contribuição</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td><strong>Disposição à Mudança</strong></td>
+                                <td>Viktor demonstrou estar ciente da transformação e se mostrou totalmente aberto a contribuir com sua experiência, oferecendo sugestões e ideias.</td>
+                                <td><strong>Alto Fit.</strong> Sua atitude de buscar o "melhor" e de se dispor a ir além da função básica ("além do que é exercer a função") está em total sintonia com a expectativa de engajamento e colaboração exigida pela consultoria. O sucesso da transformação exige a participação ativa dos colaboradores.</td>
+                            </tr>
+                            <tr>
+                                <td><strong>Comportamento Colaborativo</strong></td>
+                                <td>Sua experiência como "treinador" informal na Oi e sua capacidade de lidar com conflitos de forma racional indicam uma inclinação ao trabalho em equipe e colaboração.</td>
+                                <td><strong>Alto Fit.</strong> Em um ambiente onde o mapeamento de processos revelou atrito entre o Caixa e o Vendedor, a postura calma e colaborativa de Viktor será fundamental para promover um ambiente mais harmonioso.</td>
+                            </tr>
+                            <tr>
+                                <td><strong>Aptidão para a Loja 135 (Classe A)</strong></td>
+                                <td>Sua experiência anterior em vendas de roupas e acessórios femininos/masculinos e sua capacidade de comunicação consultiva (mesmo no Call Center) sugerem que ele pode se adaptar bem ao público de "padrão mais alto" da Loja 135.</td>
+                                <td><strong>Bom Potencial de Adaptação.</strong> Embora a vaga seja primariamente para Caixa, seu background em vendas no varejo o torna mais versátil. Sua formação em Contábeis (UNIP) e sua busca por horários de faculdade sugerem ambição e um perfil que se encaixa bem na busca por aprimoramento contínuo.</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </section>
+
+            <!-- Card de Conclusão e Recomendação -->
+            <section class="card card-recommendation fade-in">
+                <h3>4. Conclusão e Recomendação</h3>
+                <p style="color: var(--text-muted);">Como podemos ver, Viktor é um candidato que, para a função de Caixa, apresenta um perfil comportamental extremamente robusto. Ele alia experiência técnica direta em caixa/financeiro a competências de resiliência e adaptabilidade que foram testadas em ambientes de alta pressão (Call Center).</p>
+                <p style="color: var(--text-muted);">Utilizando uma analogia de gestão, podemos dizer que, se as competências técnicas são os tijolos, as comportamentais (resiliência, adaptabilidade) são o solo. O solo de Viktor para um ambiente de mudança é estável e fértil, o que é crucial, pois, como sabemos, 9 em cada 10 demissões ocorrem por comportamento, não por falha técnica.</p>
+
+                <div class="table-wrapper">
+                    <table class="styled-table">
+                        <thead>
+                            <tr>
+                                <th>Critério Chave</th>
+                                <th>Avaliação</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td><strong>Experiência Técnica (Caixa/Financeiro)</strong></td>
+                                <td><strong>Forte</strong> (Carrefour, CESAN).</td>
+                            </tr>
+                            <tr>
+                                <td><strong>Atenção aos Detalhes (Prudência)</strong></td>
+                                <td><strong>Forte</strong> (Regras, baixa quebra de caixa, controle de códigos).</td>
+                            </tr>
+                            <tr>
+                                <td><strong>Tolerância à Pressão/Resiliência</strong></td>
+                                <td><strong>Forte</strong> (Calmamente gerencia metas e clientes irritados).</td>
+                            </tr>
+                            <tr>
+                                <td><strong>Adaptabilidade/Aprendizado</strong></td>
+                                <td><strong>Excepcional</strong> (Rápido aprendizado de sistemas, atuou como multiplicador).</td>
+                            </tr>
+                            <tr>
+                                <td><strong>Alinhamento à Mudança</strong></td>
+                                <td><strong>Alto</strong> (Vontade de colaborar e contribuir com a experiência).</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+                
+                <div style="margin-top: var(--space-md); border-top: 1px solid var(--border-color); padding-top: var(--space-md);">
+                    <h3>Recomendação Final:</h3>
+                    <p><strong>Fortemente Recomendado</strong></p>
+                    <p style="color: var(--text-muted);">Viktor é um candidato Fortemente Recomendado para a posição de Caixa, sendo inclusive um perfil promissor para futuras progressões, dada sua alta capacidade de aprendizado e foco. Sua experiência e estabilidade (fleumático em lidar com pressão) o tornam ideal para a loja 135, que requer um perfil de atendimento mais refinado e a segurança de um Caixa robusto.</p>
+                </div>
+            </section>
+
+        </div>
+    </main>
+
+    <!-- Rodapé -->
+    <footer>
+        <img src="https://raw.githubusercontent.com/Clebito2/layout/main/Logo%20live%20oficial-34.png" alt="Logo Live Consultoria - Versão Branca">
+        <p>© 2025 Live Consultoria. Documento confidencial de análise interna.</p>
+    </footer>
+
+    <!-- Script para Animação de Fade-in -->
+    <script>
+        document.addEventListener('DOMContentLoaded', function() {
+            const observer = new IntersectionObserver(entries => {
+                entries.forEach(entry => {
+                    if (entry.isIntersecting) {
+                        entry.target.classList.add('is-visible');
+                    }
+                });
+            }, {
+                threshold: 0.1
+            });
+
+            const targets = document.querySelectorAll('.fade-in');
+            targets.forEach(target => {
+                observer.observe(target);
+            });
+        });
+    </script>
+
+</body>
+</html>
